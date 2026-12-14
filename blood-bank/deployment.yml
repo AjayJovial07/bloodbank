@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: bankapp-container
-        image: shaikmustafa/charan:app
+        image: ajayjovial/clientapp:appimage
         ports:
         - containerPort: 80
         envFrom:
