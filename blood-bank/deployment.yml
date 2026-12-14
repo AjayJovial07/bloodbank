@@ -13,6 +13,8 @@ spec:
       labels:
         app: bankapp
     spec:
+      imagePullSecrets:
+      - name: bankapp-db-secret
       containers:
       - name: bankapp-container
         image: ajayjovial/clientapp:appimage
@@ -21,10 +23,6 @@ spec:
         envFrom:
         - configMapRef:
             name: bankapp-config
-      imagePullSecrets:
-            - name: bankapp-db-secret
-           
-
         resources:
           requests:
             cpu: "100m"
