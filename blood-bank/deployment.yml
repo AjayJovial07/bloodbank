@@ -21,6 +21,9 @@ spec:
         envFrom:
         - configMapRef:
             name: bankapp-config
+      imagePullSecrets:
+            - name: bankapp-db-secret
+           
 
         resources:
           requests:
