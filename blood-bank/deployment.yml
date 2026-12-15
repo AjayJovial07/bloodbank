@@ -7,16 +7,16 @@ spec:
   replicas: 3
   selector:
     matchLabels:
-      app: bankapp
+      app: bankapp-web
   template:
     metadata:
       labels:
-        app: bankapp
+        app: bankapp-web
     spec:
       imagePullSecrets:
-      - name: bankapp-db-secret
+      - name: dockerhub-secret  # Use a docker-registry secret here
       containers:
-      - name: bankapp-container
+      - name: bankapp-web-container
         image: ajayjovial/zomatoapp:appimage
         ports:
         - containerPort: 80
