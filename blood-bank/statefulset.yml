@@ -4,18 +4,20 @@ kind: StatefulSet
 metadata:
   name: bankapp-statefulset
 spec:
-  serviceName: "bankapp-service"
+  serviceName: "bankapp-db-service"
   replicas: 1
   selector:
     matchLabels:
-      app: bankapp
+      app: bankapp-db
   template:
     metadata:
       labels:
-        app: bankapp
+        app: bankapp-db
     spec:
+      imagePullSecrets:
+      - name: dockerhub-secret  # Add if zomatoapp repo is private
       containers:
-      - name: bankapp-container
+      - name: bankapp-db-container
         image: ajayjovial/zomatoapp:dbimage
         ports:
         - containerPort: 3306
@@ -33,7 +35,7 @@ spec:
             memory: "256Mi"
         volumeMounts:
         - name: mysql-persistent-storage
-          mountPath: /usr/share/nginx/html
+          mountPath: /var/lib/mysql
   volumeClaimTemplates:
   - metadata:
       name: mysql-persistent-storage
@@ -41,4 +43,4 @@ spec:
       accessModes: ["ReadWriteOnce"]
       resources:
         requests:
-          storage: 1Gi 
+          storage: 1Gi
