@@ -4,7 +4,7 @@ kind: StatefulSet
 metadata:
   name: bankapp-statefulset
 spec:
-  serviceName: "bankapp-db-service"
+  serviceName: "mysqldb"
   replicas: 1
   selector:
     matchLabels:
@@ -15,7 +15,7 @@ spec:
         app: bankapp-db
     spec:
       imagePullSecrets:
-      - name: dockerhub-secret  # Add if zomatoapp repo is private
+      - name: dockerhub-secret
       containers:
       - name: bankapp-db-container
         image: ajayjovial/zomatoapp:dbimage
@@ -36,6 +36,7 @@ spec:
         volumeMounts:
         - name: mysql-persistent-storage
           mountPath: /var/lib/mysql
+          subPath: mysql
   volumeClaimTemplates:
   - metadata:
       name: mysql-persistent-storage
