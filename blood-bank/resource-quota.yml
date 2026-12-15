@@ -5,8 +5,8 @@ metadata:
   name: bankapp-quota
 spec:
   hard:
-    pods: "10"
+    pods: "12"
     requests.cpu: "2"
     requests.memory: 2Gi
-    limits.cpu: "4"
+    limits.cpu: "5"
     limits.memory: 4Gi
