@@ -4,11 +4,12 @@ kind: Service
 metadata:
   name: mysqldb
 spec:
-  ClusterIP: None
+  clusterIP: None
   selector:
     app: bankapp-db
   ports:
     - protocol: TCP
       port: 3306
       targetPort: 3306
+
   
