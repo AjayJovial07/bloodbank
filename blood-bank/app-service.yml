@@ -5,7 +5,7 @@ metadata:
   name: bankapp-service
 spec:
   selector:
-    app: bankapp
+    app: bankapp-web
   ports:
     - protocol: TCP
       port: 80
